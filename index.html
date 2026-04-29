@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포모도로 다마고치 🥚</title>
+    <link rel="stylesheet" href="gochi.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍅 포모도로 다마고치</h1>
+            <p class="subtitle">집중하면서 친구를 키워보세요!</p>
+        </header>
+
+        <!-- 캐릭터 영역 -->
+        <section class="character-section">
+            <div class="character-card">
+                <div class="character-display" id="character">
+                    🥚
+                </div>
+                <h2 id="characterName">알짱이</h2>
+                <p class="level">Lv. <span id="level">1</span></p>
+                
+                <!-- 상태 바 -->
+                <div class="stats">
+                    <div class="stat-item">
+                        <span>❤️ 배고픔</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill hunger" id="hungerBar"></div>
+                        </div>
+                        <span class="stat-value" id="hungerValue">100%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>✨ 경험치</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill exp" id="expBar"></div>
+                        </div>
+                        <span class="stat-value" id="expValue">0/100</span>
+                    </div>
+                </div>
+
+                <!-- 감정 상태 -->
+                <div class="mood-display" id="moodDisplay">
+                    😊 기분 좋아요!
+                </div>
+            </div>
+        </section>
+
+        <!-- 타이머 영역 -->
+        <section class="timer-section">
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+                <button class="btn btn-start" id="startBtn">▶️ 시작</button>
+                <button class="btn btn-pause" id="pauseBtn" disabled>⏸️ 일시정지</button>
+                <button class="btn btn-reset" id="resetBtn">🔄 리셋</button>
+            </div>
+            <div class="timer-mode">
+                <button class="mode-btn active" data-mode="25">집중 25분</button>
+                <button class="mode-btn" data-mode="5">휴식 5분</button>
+            </div>
+        </section>
+
+        <!-- 통계 영역 -->
+        <section class="stats-section">
+            <h3>📊 오늘의 기록</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🍅</div>
+                    <div class="stat-number" id="todayPomodoros">0</div>
+                    <div class="stat-label">완료한 뽀모도로</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-number" id="totalTime">0분</div>
+                    <div class="stat-label">집중 시간</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-number" id="streak">0일</div>
+                    <div class="stat-label">연속 달성</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 액션 버튼 -->
+        <section class="action-section">
+            <button class="action-btn feed-btn" id="feedBtn">
+                🍖 먹이주기
+                <span class="food-count" id="foodCount">0</span>
+            </button>
+            <button class="action-btn play-btn" id="playBtn">
+                🎮 놀아주기
+            </button>
+        </section>
+
+        <!-- 진화 히스토리 -->
+        <section class="history-section">
+            <h3>🌟 진화 기록</h3>
+            <div class="evolution-timeline" id="evolutionHistory">
+                <div class="timeline-item">
+                    <span class="timeline-char">🥚</span>
+                    <span class="timeline-text">Lv.1 알짱이 - 현재</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 축하 모달 -->
+    <div class="modal" id="evolutionModal">
+        <div class="modal-content">
+            <h2>🎉 진화했습니다!</h2>
+            <div class="evolution-display">
+                <span class="old-char" id="oldChar">🥚</span>
+                <span class="arrow">→</span>
+                <span class="new-char" id="newChar">🐣</span>
+            </div>
+            <p id="evolutionText">알짱이 → 병아리</p>
+            <button class="modal-btn" id="modalClose">확인</button>
+        </div>
+    </div>
+
+    <script src="gochi.js"></script>
+</body>
+</html>
